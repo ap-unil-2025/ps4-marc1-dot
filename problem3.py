@@ -23,7 +23,11 @@ def create_contact(name, phone, email=""):
     """
     # TODO: Implement this function
     # Return a dictionary with the contact information
-    pass
+    return {
+        'name': name,
+        'phone': phone,
+        'email': email
+    }
 
 
 def add_contact(contacts, name, phone, email=""):
