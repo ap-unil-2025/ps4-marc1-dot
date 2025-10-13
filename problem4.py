@@ -194,16 +194,39 @@ def get_file_stats(filename):
         >>> get_file_stats('contacts.json')
         {'exists': True, 'type': 'list', 'count': 5, 'size_bytes': 1234}
     """
-    # TODO: Implement this function
-    # Use os.path.exists() and os.path.getsize() (need to import os)
-    # Load the JSON data and determine its type
+     # 1. Vérifie si le fichier existe
+    exists = os.path.exists(filename)
+    
+    # 2. Si le fichier n'existe pas, retourne un dict minimal
+    if not exists:
+        return {'exists': False, 'type': None, 'count': 0, 'size_bytes': 0}
     import os
 
-    # Check if file exists
-    # Get file size
-    # Load data and check type
-    # Return statistics dictionary
-    pass
+    # 3. Récupère la taille du fichier en octets
+    size_bytes = os.path.getsize(filename)
+
+    # 4. Charge le contenu JSON
+    from problem4 import load_from_json  # ou ta fonction load_from_json
+    data = load_from_json(filename)
+
+    # 5. Détermine le type et le nombre d'éléments
+    if isinstance(data, list):
+        data_type = 'list'
+        count = len(data)
+    elif isinstance(data, dict):
+        data_type = 'dict'
+        count = len(data.keys())
+    else:
+        data_type = 'other'
+        count = 0
+
+    # 6. Retourne le dictionnaire de statistiques
+    return {
+        'exists': True,
+        'type': data_type,
+        'count': count,
+        'size_bytes': size_bytes
+    }
 
 
 def merge_json_files(file1, file2, output_file):
@@ -222,13 +245,26 @@ def merge_json_files(file1, file2, output_file):
         If file1.json has [1, 2, 3] and file2.json has [4, 5],
         output_file.json will have [1, 2, 3, 4, 5]
     """
-    # TODO: Implement this function
-    # Steps:
-    # 1. Load data from both files
-    # 2. If both are lists, combine them
-    # 3. Save combined list to output_file
-    # 4. Handle cases where files might not exist
-    pass
+    from problem4 import load_from_json, save_to_json  # utiliser tes fonctions JSON existantes
+
+    # 1. Charger les données des deux fichiers
+    data1 = load_from_json(file1)
+    data2 = load_from_json(file2)
+
+    # 2. Vérifier si les deux fichiers existent et sont des listes
+    if not isinstance(data1, list):
+        data1 = []  # si fichier inexistant ou mauvais type, considérer comme liste vide
+    if not isinstance(data2, list):
+        data2 = []
+
+    # 3. Fusionner les deux listes
+    merged_data = data1 + data2
+
+    # 4. Sauvegarder la liste fusionnée dans output_file
+    success = save_to_json(merged_data, output_file)
+
+    # 5. Retourner True si sauvegarde réussie
+    return success
 
 
 def search_json_file(filename, key, value):
