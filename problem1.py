@@ -37,7 +37,7 @@ def filter_even_numbers(numbers):
         >>> filter_even_numbers([1, 2, 3, 4, 5, 6])
         [2, 4, 6]
     """
-    print(filter_even_numbers([1, 2, 3, 4, 5, 6]))  # Output: [2, 4, 6]
+    return [n for n in numbers if n % 2 == 0]
 
 
 
@@ -73,8 +73,7 @@ def find_max_min(numbers):
         >>> find_max_min([3, 1, 4, 1, 5, 9, 2, 6])
         (9, 1)
     """
-    def find_max_min(numbers):
-        return (max(numbers), min(numbers))
+    return (max(numbers), min(numbers))
 
 
 
