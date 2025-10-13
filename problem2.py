@@ -21,13 +21,12 @@ def create_student_record(name, age, major, gpa):
         >>> create_student_record("Alice", 20, "Computer Science", 3.8)
         {'name': 'Alice', 'age': 20, 'major': 'Computer Science', 'gpa': 3.8}
     """
-    def create_student_record(name, age, major, gpa):
-        return {
-            'name': name,
-            'age': age,
-            'major': major,
-            'gpa': gpa
-        }
+    return {
+        'name': name,
+        'age': age,
+        'major': major,
+        'gpa': gpa
+    }
 
 
 
