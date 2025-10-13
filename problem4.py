@@ -284,9 +284,17 @@ def search_json_file(filename, key, value):
         search_json_file('data.json', 'name', 'Alice')
         returns [{'name': 'Alice', 'age': 25}]
     """
-    # TODO: Implement this function
-    # Load data and filter items where item[key] == value
-    pass
+     # Charger le fichier JSON avec la fonction existante
+    data = load_from_json(filename)
+
+    # Si le fichier est vide ou n'existe pas, retourne une liste vide
+    if not isinstance(data, list):
+        return []
+
+    # Filtrer les éléments correspondant au critère key=value
+    matches = [item for item in data if isinstance(item, dict) and item.get(key) == value]
+
+    return matches
 
 
 # Test cases
