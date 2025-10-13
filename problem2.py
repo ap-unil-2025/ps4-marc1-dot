@@ -21,9 +21,14 @@ def create_student_record(name, age, major, gpa):
         >>> create_student_record("Alice", 20, "Computer Science", 3.8)
         {'name': 'Alice', 'age': 20, 'major': 'Computer Science', 'gpa': 3.8}
     """
-    # TODO: Implement this function
-    # Return a dictionary with the provided information
-    pass
+    def create_student_record(name, age, major, gpa):
+        return {
+            'name': name,
+            'age': age,
+            'major': major,
+            'gpa': gpa
+        }
+
 
 
 def get_value_safely(dictionary, key, default=None):
@@ -47,7 +52,8 @@ def get_value_safely(dictionary, key, default=None):
     """
     # TODO: Implement this function
     # Hint: Use the .get() method or check if key in dictionary
-    pass
+    def get_value_safely(dictionary, key, default=None):
+        return dictionary.get(key, default)
 
 
 def merge_dictionaries(dict1, dict2):
