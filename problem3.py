@@ -50,12 +50,14 @@ def add_contact(contacts, name, phone, email=""):
         >>> len(contacts)
         1
     """
-    # TODO: Implement this function
-    # Steps:
-    # 1. Create a contact using create_contact()
-    # 2. Add it to the contacts list
-    # 3. Return the contact
-    pass
+    # 1. Créer le contact
+    contact = create_contact(name, phone, email)
+    
+    # 2. L'ajouter à la liste des contacts
+    contacts.append(contact)
+    
+    # 3. Retourner le contact créé
+    return contact
 
 
 def find_contact_by_name(contacts, name):
@@ -74,10 +76,14 @@ def find_contact_by_name(contacts, name):
         >>> find_contact_by_name(contacts, 'alice')
         {'name': 'Alice', 'phone': '555-0001', 'email': ''}
     """
-    # TODO: Implement this function
-    # Loop through contacts and compare names (case-insensitive)
-    # Hint: Use .lower() for case-insensitive comparison
-    pass
+
+    # Parcourt tous les contacts
+    for contact in contacts:
+        # Compare le nom en minuscules pour ignorer la casse
+        if contact['name'].lower() == name.lower():
+            return contact  # Retourne le contact si trouvé
+    return None  # Retourne None si aucun contact ne correspond
+
 
 
 def search_contacts(contacts, search_term):
@@ -99,11 +105,15 @@ def search_contacts(contacts, search_term):
         >>> search_contacts(contacts, 'alice')
         [{'name': 'Alice Smith', 'phone': '555-0001', 'email': ''}]
     """
-    # TODO: Implement this function
-    # Find contacts where search_term appears in name OR phone
-    # Use .lower() for case-insensitive search
-    # Hint: Use 'in' operator to check if search_term is in the string
-    pass
+    matches = []
+    search_term_lower = search_term.lower()  # pour recherche insensible à la casse
+    
+    for contact in contacts:
+        # Vérifie si search_term apparaît dans le nom ou le téléphone
+        if search_term_lower in contact['name'].lower() or search_term_lower in contact['phone']:
+            matches.append(contact)
+    
+    return matches
 
 
 def delete_contact(contacts, name):
@@ -124,11 +134,12 @@ def delete_contact(contacts, name):
         >>> len(contacts)
         0
     """
-    # TODO: Implement this function
-    # Find the contact and remove it from the list
-    # Return True if found and deleted, False otherwise
-    # Hint: Use enumerate() to get index, then use .pop() to remove
-    pass
+    # Parcourt la liste avec les indices pour pouvoir supprimer
+    for i, contact in enumerate(contacts):
+        if contact['name'].lower() == name.lower():  # comparaison insensible à la casse
+            contacts.pop(i)  # supprime le contact de la liste
+            return True  # indique que la suppression a réussi
+    return False  # aucun contact trouvé
 
 
 def count_contacts_with_email(contacts):
