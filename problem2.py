@@ -52,8 +52,8 @@ def get_value_safely(dictionary, key, default=None):
     """
     # TODO: Implement this function
     # Hint: Use the .get() method or check if key in dictionary
-    def get_value_safely(dictionary, key, default=None):
-        return dictionary.get(key, default)
+    
+    return dictionary.get(key, default)
 
 
 def merge_dictionaries(dict1, dict2):
@@ -73,7 +73,9 @@ def merge_dictionaries(dict1, dict2):
     """
     # TODO: Implement this function
     # Create a new dictionary with items from both
-    pass
+    merged = dict1.copy()  # Copie de dict1
+    merged.update(dict2)   # Met à jour avec dict2, dict2 prend la priorité
+    return merged
 
 
 def count_word_frequency(text):
@@ -94,10 +96,20 @@ def count_word_frequency(text):
     # TODO: Implement this function
     # Steps:
     # 1. Convert text to lowercase
+    text = text.lower()
     # 2. Remove punctuation (you can use .replace() or import string)
+    import string
+    for punct in string.punctuation:
+        text = text.replace(punct, '')
     # 3. Split into words
+    words = text.split()
     # 4. Count each word's frequency
-    pass
+    frequency = {}
+    for word in words:
+        frequency[word] = frequency.get(word, 0) + 1
+    
+    return frequency
+    
 
 
 def invert_dictionary(dictionary):
@@ -117,7 +129,10 @@ def invert_dictionary(dictionary):
     """
     # TODO: Implement this function
     # Create a new dictionary with values as keys and keys as values
-    pass
+    inverted = {}
+    for key, value in dictionary.items():
+        inverted[value] = key
+    return inverted
 
 
 def filter_dictionary(dictionary, keys_to_keep):
@@ -137,7 +152,11 @@ def filter_dictionary(dictionary, keys_to_keep):
     """
     # TODO: Implement this function
     # Loop through keys_to_keep and add them to result if they exist
-    pass
+    filtered = {}
+    for key in keys_to_keep:
+        if key in dictionary:
+            filtered[key] = dictionary[key]
+    return filtered
 
 
 def group_by_first_letter(words):
