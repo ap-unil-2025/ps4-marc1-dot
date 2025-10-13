@@ -194,13 +194,14 @@ def get_file_stats(filename):
         >>> get_file_stats('contacts.json')
         {'exists': True, 'type': 'list', 'count': 5, 'size_bytes': 1234}
     """
+    import os
      # 1. Vérifie si le fichier existe
     exists = os.path.exists(filename)
     
     # 2. Si le fichier n'existe pas, retourne un dict minimal
     if not exists:
         return {'exists': False, 'type': None, 'count': 0, 'size_bytes': 0}
-    import os
+    
 
     # 3. Récupère la taille du fichier en octets
     size_bytes = os.path.getsize(filename)
