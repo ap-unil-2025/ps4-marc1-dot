@@ -241,7 +241,15 @@ def nested_dict_access(data, keys):
     # TODO: Implement this function
     # Start with data, then traverse using each key
     # Return None if any key is missing
-    pass
+    current = data  # Commence avec le dictionnaire de base
+    for key in keys:  # Parcourt chaque clé dans la liste fournie
+        # Vérifie si la variable courante est bien un dictionnaire
+        # et si la clé existe dans ce dictionnaire
+        if isinstance(current, dict) and key in current:
+            current = current[key]  # Descend d’un niveau dans le dictionnaire
+        else:
+            return None  # Si la clé n’existe pas ou que ce n'est plus un dictionnaire, retourne None
+    return current  # Retourne la valeur finale trouvée
 
 
 # Test cases
