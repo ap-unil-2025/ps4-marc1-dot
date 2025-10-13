@@ -178,7 +178,13 @@ def group_by_first_letter(words):
     #   - Get first letter
     #   - Add word to the list for that letter
     # Hint: Use .setdefault() or check if key exists
-    pass
+    grouped = {}
+    for word in words:
+        first_letter = word[0]  # récupérer la première lettre
+        if first_letter not in grouped:
+            grouped[first_letter] = []  # créer la liste si elle n'existe pas
+        grouped[first_letter].append(word)  # ajouter le mot à la liste
+    return grouped
 
 
 def calculate_grades_average(students):
@@ -203,7 +209,14 @@ def calculate_grades_average(students):
     # TODO: Implement this function
     # For each student, calculate average of their grades
     # Hint: sum(grades) / len(grades)
-    pass
+    averages = {}
+    for student, grades in students.items():
+        if grades:  # éviter division par zéro si la liste est vide
+            avg = sum(grades) / len(grades)
+            averages[student] = round(avg, 2)  # arrondir à 2 décimales
+        else:
+            averages[student] = 0.0
+    return averages
 
 
 def nested_dict_access(data, keys):
