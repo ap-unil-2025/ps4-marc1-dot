@@ -23,17 +23,16 @@ def save_to_json(data, filename):
         >>> save_to_json(data, 'test.json')
         True
     """
-    # TODO: Implement this function
-    # Steps:
-    # 1. Open file in write mode
-    # 2. Use json.dump() to write data
-    # 3. Return True if successful
-    # 4. Use try/except to catch errors and return False
-
-    # Hint:
-    # with open(filename, 'w') as f:
-    #     json.dump(data, f, indent=2)
-    pass
+    try:
+        # Ouvre le fichier en mode écriture ('w')
+        with open(filename, 'w') as f:
+            # Écrit les données dans le fichier au format JSON
+            json.dump(data, f, indent=2)  # indent=2 pour un format lisible
+        return True  # Succès
+    except Exception as e:
+        # En cas d'erreur, on peut afficher l'erreur (optionnel)
+        # print(f"Erreur lors de l'enregistrement : {e}")
+        return False  # Retourne False si échec
 
 
 def load_from_json(filename):
@@ -51,17 +50,16 @@ def load_from_json(filename):
         >>> data
         {'name': 'Alice', 'age': 25}
     """
-    # TODO: Implement this function
-    # Steps:
-    # 1. Try to open and read the file
-    # 2. Use json.load() to parse the data
-    # 3. Return the data
-    # 4. If file not found or error, return None
-
-    # Hint:
-    # with open(filename, 'r') as f:
-    #     return json.load(f)
-    pass
+    try:
+        # Ouvre le fichier en lecture ('r')
+        with open(filename, 'r') as f:
+            # Lit et convertit le contenu JSON en structure Python
+            data = json.load(f)
+        return data  # Retourne les données
+    except Exception as e:
+        # En cas d'erreur (fichier manquant, JSON mal formé, etc.), retourne None
+        # print(f"Erreur lors du chargement : {e}")  # optionnel pour debug
+        return None
 
 
 def save_contacts_to_file(contacts, filename="contacts.json"):
@@ -75,9 +73,15 @@ def save_contacts_to_file(contacts, filename="contacts.json"):
     Returns:
         bool: True if successful, False otherwise
     """
-    # TODO: Implement this function
-    # Use save_to_json() to save the contacts list
-    pass
+    try:
+        # Appelle la fonction save_to_json pour écrire la liste de contacts dans le fichier
+        # save_to_json s'occupe de convertir la liste en JSON et de gérer l'ouverture du fichier
+        return save_to_json(contacts, filename)
+    except Exception as e:
+        # Si une erreur se produit (ex: permissions, fichier inaccessible), l'affiche
+        print(f"Error saving contacts: {e}")
+        # Retourne False pour indiquer que la sauvegarde a échoué
+        return False
 
 
 def load_contacts_from_file(filename="contacts.json"):
@@ -90,10 +94,23 @@ def load_contacts_from_file(filename="contacts.json"):
     Returns:
         list: List of contacts, or empty list if file doesn't exist
     """
-    # TODO: Implement this function
-    # Use load_from_json() to load contacts
-    # If None is returned (file not found), return empty list []
-    pass
+    try:
+        # Appelle la fonction load_from_json pour lire les données depuis le fichier
+        contacts = load_from_json(filename)
+        
+        # Si le fichier n'existe pas ou est vide, load_from_json renvoie None
+        # On retourne alors une liste vide pour éviter des erreurs plus loin
+        if contacts is None:
+            return []
+        
+        # Sinon, retourne la liste de contacts chargée
+        return contacts
+
+    except Exception as e:
+        # Si une erreur se produit (ex: permissions, fichier corrompu), l'affiche
+        print(f"Error loading contacts: {e}")
+        # Retourne une liste vide pour que le programme puisse continuer à fonctionner
+        return []
 
 
 def append_contact_to_file(contact, filename="contacts.json"):
