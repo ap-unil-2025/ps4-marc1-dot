@@ -55,9 +55,8 @@ def square_numbers(numbers):
         >>> square_numbers([1, 2, 3, 4])
         [1, 4, 9, 16]
     """
-    # TODO: Implement this function
-    # Hint: Try a list comprehension!
-    pass
+    return [n**2 for n in numbers]
+
 
 
 def find_max_min(numbers):
