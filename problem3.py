@@ -160,9 +160,11 @@ def count_contacts_with_email(contacts):
         >>> count_contacts_with_email(contacts)
         1
     """
-    # TODO: Implement this function
-    # Count contacts where email is not empty
-    pass
+    count = 0
+    for contact in contacts:
+        if contact['email']:  # si l'email n'est pas vide
+            count += 1
+    return count
 
 
 def get_all_phone_numbers(contacts):
