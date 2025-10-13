@@ -124,12 +124,24 @@ def append_contact_to_file(contact, filename="contacts.json"):
     Returns:
         bool: True if successful
     """
-    # TODO: Implement this function
-    # Steps:
-    # 1. Load existing contacts
-    # 2. Add new contact to list
-    # 3. Save updated list back to file
-    pass
+    try:
+        # 1. Charger les contacts existants depuis le fichier
+        contacts = load_contacts_from_file(filename)
+        
+        # 2. Ajouter le nouveau contact à la liste
+        contacts.append(contact)
+        
+        # 3. Sauvegarder la liste mise à jour dans le fichier
+        success = save_contacts_to_file(contacts, filename)
+        
+        # Retourner True si la sauvegarde a réussi
+        return success
+
+    except Exception as e:
+        # Si une erreur se produit, afficher le message d'erreur
+        print(f"Error appending contact: {e}")
+        # Retourner False pour indiquer l'échec
+        return False
 
 
 def backup_file(source_filename, backup_filename):
@@ -143,9 +155,25 @@ def backup_file(source_filename, backup_filename):
     Returns:
         bool: True if successful
     """
-    # TODO: Implement this function
-    # Load data from source_filename and save to backup_filename
-    pass
+    try:
+        # 1. Charger les données depuis le fichier source
+        data = load_from_json(source_filename)
+        
+        # 2. Vérifier si le fichier source existe et contient des données
+        if data is None:
+            print(f"No data found in {source_filename}")
+            return False
+        
+        # 3. Sauvegarder les données dans le fichier de backup
+        success = save_to_json(data, backup_filename)
+        
+        # 4. Retourner True si la sauvegarde a réussi
+        return success
+
+    except Exception as e:
+        # En cas d'erreur, afficher le message et retourner False
+        print(f"Error creating backup: {e}")
+        return False
 
 
 def get_file_stats(filename):
