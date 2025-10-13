@@ -185,10 +185,15 @@ def get_all_phone_numbers(contacts):
         >>> get_all_phone_numbers(contacts)
         ['555-0001', '555-0002']
     """
-    # TODO: Implement this function
-    # Extract phone number from each contact
-    # Hint: Use list comprehension or a loop
-    pass
+    phone_numbers = []
+    
+    # Parcourt chaque contact dans la liste de contacts
+    for contact in contacts:
+        # Ajoute le numéro de téléphone du contact à la liste
+        phone_numbers.append(contact['phone'])
+    
+    # Retourne la liste complète des numéros de téléphone
+    return phone_numbers
 
 
 def sort_contacts_by_name(contacts):
@@ -210,10 +215,8 @@ def sort_contacts_by_name(contacts):
         >>> [c['name'] for c in sorted_contacts]
         ['Alice', 'Charlie']
     """
-    # TODO: Implement this function
-    # Use sorted() with a key function
-    # Hint: sorted(contacts, key=lambda c: c['name'])
-    pass
+     # Retourne une nouvelle liste triée par le nom des contacts (ordre alphabétique)
+    return sorted(contacts, key=lambda c: c['name'].lower())  # lower() pour ignorer la casse
 
 
 def contact_exists(contacts, name):
@@ -227,9 +230,11 @@ def contact_exists(contacts, name):
     Returns:
         bool: True if contact exists, False otherwise
     """
-    # TODO: Implement this function
-    # Use find_contact_by_name and check if result is not None
-    pass
+    # Utilise la fonction find_contact_by_name pour chercher le contact
+    contact = find_contact_by_name(contacts, name)
+    
+    # Si un contact est trouvé, retourne True, sinon False
+    return contact is not None
 
 
 # Test cases
