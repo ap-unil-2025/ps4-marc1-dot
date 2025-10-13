@@ -37,9 +37,8 @@ def filter_even_numbers(numbers):
         >>> filter_even_numbers([1, 2, 3, 4, 5, 6])
         [2, 4, 6]
     """
-    # TODO: Implement this function
-    # You can use a loop or list comprehension
-    pass
+    print(filter_even_numbers([1, 2, 3, 4, 5, 6]))  # Output: [2, 4, 6]
+
 
 
 def square_numbers(numbers):
